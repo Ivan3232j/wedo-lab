@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeDo Lab — мастерская робототехники</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+
+<link rel="stylesheet" href="navigation.css">
+<script defer src="navigation.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="lab-header"></header>
+<main class="wrap">
+<section id="course" hidden>
+<div class="blueprint"><div><b>LEGO® Education WeDo 2.0</b><h1>Уроки</h1><p>36 занятий по 90 минут</p></div><span data-icon="book"></span></div>
+<ol id="slots"></ol>
+</section>
+<section id="parts" hidden>
+<div class="row"><h2>Механизмы</h2><label class="search" data-icon="search"><input type="search" placeholder="Найти механизм" aria-label="Найти механизм"></label></div>
+<div class="grid" id="cards"></div>
+</section>
+</main>
+<dialog id="modal"><button class="close" data-icon="close" aria-label="Закрыть"></button><div id="body"></div></dialog>
+</body></html>

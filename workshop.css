@@ -1,0 +1,73 @@
+@font-face{font-family:Nunito;src:url(nunito.ttf);font-weight:200 1000;font-display:swap}
+:root{--bg:#fbfcff;--navy:#182740;--navy2:#2146ac;--blue:#265eea;--text:#182740;--border:#e4e9f2;--shadow:0 4px 14px #21367309}
+body,body :is(button,h1,h2,h3,h4,.section-title,.card-title,.tab-btn,.btn,.game-card h3,.motor-header h3,.play-head h2){font-family:Nunito,sans-serif}
+body{background:var(--bg);color:var(--text)}
+.topbar,main,.nav-tabs-wrapper{width:min(1220px,91%);max-width:none;margin:0 auto;padding:0}
+.topbar,.nav-tabs-wrapper{position:static;background:transparent;box-shadow:none;border:none;color:var(--text)}
+.topbar-inner{justify-content:space-between;padding:24px 0 18px}
+.topbar h1{font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.04em}
+.conn-status{color:#435575;background:#edf3ff;border-radius:14px;font-size:14px}
+.btn{border-radius:13px;font-weight:850;box-shadow:none}
+.topbar .btn:not(.red){background:#265eea;color:white}
+.topbar .btn.ghost{background:#edf3ff;color:#224ab4}
+.topbar .settings{background:#183c87;border-radius:18px;padding:16px;color:white;margin-bottom:14px}
+.nav-tabs{display:flex;gap:6px;background:#edf3ff;border-radius:17px;padding:5px}
+.nav-tabs .tab-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 4px;border:0;border-radius:13px;color:#435575;font-weight:850;font-size:16px}
+.tab-btn span{display:flex}
+.nav-tabs .tab-btn.active{background:white;color:#265eea;box-shadow:0 2px 6px #1649d61a}
+main{padding-bottom:60px}
+.programming main{padding-top:20px}
+.hub-hero-info{flex:1 1 50%}
+.port-pill{color:#182740}
+#heroConnectBtn.green{background:#ffda43;color:#182740;border-bottom:4px solid #edaf1c;border-radius:16px}
+.card,.motor-card,.sensor-card,.game-card,.howto,.side-card,.reader-panel,.blockly-wrapper,.gamepad-box,.key-table-wrap{border:1px solid var(--border);box-shadow:var(--shadow);border-radius:22px;min-width:0}
+body .section-title,body .card-title{color:var(--text);font-size:26px;letter-spacing:-.025em;font-weight:900;margin-top:24px}
+.section-sub{font-size:16px;margin:4px 0 16px}
+.game-card .art{height:auto;aspect-ratio:1.6;background:#edf3ff}
+.game-card .art img{width:100%;display:block}
+.game-card .art:after{display:none}
+.game-card .body{width:100%;text-align:left;padding:18px 20px}
+.game-card h3{font-weight:900;letter-spacing:-.02em}
+.game-card p{font-size:15px;font-weight:650}
+.game-card .best{color:#214fca;background:#edf3ff;padding:9px 14px;border-radius:12px;font-size:15px;align-self:start}
+.game-card:hover .best{color:#182740;background:#ffda43}
+.games-grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+@media(max-width:760px){
+.topbar-inner{gap:8px;padding:16px 0}
+.conn-status{padding:6px 0;background:none;font-size:13px}
+.topbar .btn{padding:9px 12px;font-size:14px}
+.nav-tabs .tab-btn{font-size:14px}
+.nav-tabs .tab-btn span{display:none}
+.hub-hero-info{flex-basis:100%}
+.ports-banner{gap:6px}
+.port-pill{font-size:13px;padding:7px;flex-wrap:wrap}
+.motor-card,.sensor-card{padding:14px}
+.motor-header,.motor-btn-row{flex-wrap:wrap}
+body .section-title,body .card-title{font-size:22px}
+}
+/* Пульт и рабочее поле */
+#tab-remote .card-title{margin-top:0}
+#tab-remote .gamepad-box{background:linear-gradient(135deg,#1649d6,#3275fc)}
+.gamepad-box .dpad-btn:not(.dpad-center),.gamepad-box .pad-motor-btn{background:white;color:#1649d6;border:none}
+.gamepad-box button.pressed,.gamepad-box button:active{background:#ffda43;color:#182740}
+#tab-remote .preset-btn{background:#edf3ff;color:#214fca;border:none;box-shadow:none}
+.editor-top-controls .btn.light,.editor-top-controls .btn.purple{background:#edf3ff;color:#214fca}
+.editor-top-controls .btn.orange{background:#ffda43;color:#182740}
+.editor-top-controls .btn.green{background:#067a57}
+.editor-top-controls .btn.red{background:#d62c44}
+.editor-top-controls .btn{box-shadow:none}
+.blockly-wrapper .blocklyToolboxDiv,.reader-panel .reader-header{background:#edf3ff;color:#182740}
+.blockly-wrapper .blocklyTreeRow{border-radius:0 10px 10px 0;height:auto;padding:6px 10px;margin:3px 6px 3px 0}
+.blockly-wrapper .blocklyTreeLabel{font:800 15px Nunito,sans-serif}
+@media(max-width:650px){
+#tab-remote .card{padding:14px}
+.remote-layout .gamepad-box{grid-row:1}
+.remote-layout .card{padding:0!important;border:none;box-shadow:none}
+.key-table td,.key-table th{padding:9px 3px;font-size:12px}
+.key-table .kbd-badge{padding:5px;font-size:12px}
+.run-controls,.file-controls{gap:5px}
+.editor-top-controls .btn{padding:10px 8px;font-size:13px!important}
+.blockly-wrapper .blocklyTreeLabel{font-size:12px}
+.blockly-wrapper .blocklyTreeRow{padding:5px 0}
+}
