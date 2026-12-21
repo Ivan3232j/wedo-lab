@@ -194,7 +194,13 @@
       <div class="sensor-card">
         <div class="motor-header">
           <h3>📏 Датчик расстояния (движения)</h3>
-          <span class="motor-badge" id="badgeDistanceStatus">Активен</span>
+          <span class="motor-badge" id="badgeDistanceStatus">Симулятор</span>
+        </div>
+        <small id="distanceDiagnostics" style="overflow-wrap:anywhere"></small>
+        <div id="distanceRetry" hidden>
+          <small>Если данных нет, выбери порт датчика расстояния</small>
+          <button class="btn" data-distance-port="A">Порт A</button>
+          <button class="btn" data-distance-port="B">Порт B</button>
         </div>
         <div class="distance-track">
           <div class="distance-bar" id="distanceProgressBar"></div>
@@ -369,10 +375,10 @@
 </main>
 
 <!-- СКРИПТЫ -->
-<script src="../shared/wedo.js?v=4"></script>
+<script src="../shared/wedo.js?v=5"></script>
 <script src="blocks.js?v=4"></script>
 <script src="reader.js?v=4"></script>
 <script src="runtime.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

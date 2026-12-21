@@ -129,7 +129,35 @@
     updateStatusUI(WeDo.getState());
   }
 
+  function updateDistanceStatus(st) {
+    const d = st.distance;
+    const slider = document.getElementById('simDistanceSlider');
+    slider.disabled = st.connected;
+    slider.closest('.sim-control-box').style.display = st.connected ? 'none' : '';
+    document.getElementById('badgeDistanceStatus').textContent = !st.connected ? 'Симулятор'
+      : !d.port ? 'Не подключён' : d.error ? 'Ошибка' : d.packets ? 'Есть данные' : 'Ждём данные';
+    const retry = document.getElementById('distanceRetry');
+    retry.hidden = !st.connected;
+    retry.querySelectorAll('button').forEach(btn => {
+      const port = btn.dataset.distancePort;
+      btn.disabled = !['none', 'distance'].includes(st.ports[port].typeName) ||
+        (d.port && d.port !== port && st.ports[d.port].typeName === 'distance');
+    });
+    const info = document.getElementById('distanceDiagnostics');
+    info.textContent = st.connected && d.port
+      ? [`Порт ${d.port}`, `Пакетов ${d.packets}`, d.error || (d.packets
+        ? `Байт ${d.raw} · ${new Date(d.lastAt).toLocaleTimeString('ru-RU')}`
+        : 'Ждём первое измерение')].join(' · ') : '';
+    if (!st.connected) return updateDistanceUI(st.simulation.distance);
+    if (d.packets) return updateDistanceUI(d.val);
+    document.getElementById('distanceValBadge').textContent = 'Расстояние: —';
+    document.getElementById('distanceProgressBar').style.width = '0%';
+    const prog = document.getElementById('progDistanceStatus');
+    if (prog) prog.textContent = '—';
+  }
+
   function updateStatusUI(st) {
+    updateDistanceStatus(st);
     const dot = document.getElementById('headerConnDot');
     const txt = document.getElementById('headerConnText');
     const hBtn = document.getElementById('headerConnectBtn');
@@ -269,6 +297,9 @@
 
   // ── 4. ДАТЧИКИ И СИМУЛЯТОР ДАТЧИКОВ ─────────────────────────
   function initSensorsUI() {
+    document.querySelectorAll('[data-distance-port]').forEach(btn => {
+      btn.addEventListener('click', () => WeDo.requestDistance(btn.dataset.distancePort));
+    });
     // Кнопки симулятора наклона
     document.querySelectorAll('.btn-sim-tilt').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -293,7 +324,7 @@
     if (data.type === 'tilt') {
       updateTiltUI(data.direction);
     } else if (data.type === 'distance') {
-      updateDistanceUI(data.value);
+      updateDistanceStatus(WeDo.getState());
     }
   }
 

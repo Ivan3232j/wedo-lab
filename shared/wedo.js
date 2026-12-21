@@ -112,7 +112,7 @@
     // Датчик расстояния
     distance: {
       port: null,
-      val: 10 // 0..10
+      val: 10, raw: null, packets: 0, lastAt: null, error: null
     },
 
     // Виртуальные значения для симулятора (когда хаб не подключён)
@@ -178,20 +178,49 @@
     }
   }
 
+  function resetDistance(port = null) {
+    Object.assign(state.distance, {port, val: 10, raw: null, packets: 0, lastAt: null, error: null});
+  }
+
+  function configureSensor(port, type) {
+    const input = chInputCmd, sensor = chSensor, device = state.ports[toPortLetter(port)];
+    const units = type === TYPE_DISTANCE ? 1 : 0;
+    // Scratch WeDo 2.0: mode 0, delta 1, percent for motion, raw for tilt.
+    writeChain = writeChain.then(async () => {
+      const manual = type === TYPE_DISTANCE && device.type === TYPE_NONE &&
+        state.distance.port === toPortLetter(port);
+      if (sensor !== chSensor || (!manual && device.type !== type)) return;
+      await input.writeValue(Uint8Array.of(1, 2, port, type, 0, 1, 0, 0, 0, units, 1));
+      if (sensor === chSensor) await sensor.startNotifications();
+    }).catch(err => {
+      console.warn('[WeDo] Настройка датчика', err);
+      if (sensor === chSensor && type === TYPE_DISTANCE && state.distance.port === toPortLetter(port)) {
+        state.distance.error = err.message || String(err);
+        emit('status', state);
+      }
+    });
+  }
+
   // Обработка подключения/отключения периферии
   function handleAttached(event) {
     // Работать через DataView: .buffer может содержать данные до/после
     // значения уведомления, если у DataView ненулевой byteOffset.
     const view = event.target.value;
-    if (view.byteLength < 4) return;
+    if (view.byteLength < 2 || view.getUint8(1) > 1) return;
     const portNum = view.getUint8(0);
     const attached = view.getUint8(1) === 1;
-    const type = view.getUint8(3);
+    if (attached && view.byteLength < 4) return;
+    const type = attached ? view.getUint8(3) : TYPE_NONE;
     if (portNum !== 1 && portNum !== 2) return;
     const letter = toPortLetter(portNum);
     const p = state.ports[letter];
 
+    if (state.distance.port === letter && type !== TYPE_DISTANCE) resetDistance();
+    if (state.tilt.port === letter && type !== TYPE_TILT) {
+      Object.assign(state.tilt, {port: null, rawX: 0, rawY: 0, direction: 'flat'});
+    }
     if (attached) {
+      const changed = p.type !== type;
       p.type = type;
       if (type === TYPE_MOTOR) {
         p.typeName = 'motor';
@@ -200,29 +229,17 @@
         p.typeName = 'tilt';
         p.title = 'Датчик наклона';
         state.tilt.port = letter;
-        // Настройка датчика наклона: режим 0 (угол X, Y), интервал 1
-        queueWrite(chInputCmd, [0x01, 0x02, portNum, TYPE_TILT, 0x00, 0x01, 0, 0, 0, 0x00, 0x01]);
+        configureSensor(portNum, type);
       } else if (type === TYPE_DISTANCE) {
         p.typeName = 'distance';
         p.title = 'Датчик расстояния';
-        state.distance.port = letter;
-        // Настройка датчика расстояния: режим 0 (расстояние 0..10), интервал 1
-        queueWrite(chInputCmd, [0x01, 0x02, portNum, TYPE_DISTANCE, 0x00, 0x01, 0, 0, 0, 0x00, 0x01]);
+        if (changed || state.distance.error) resetDistance(letter);
+        configureSensor(portNum, type);
       } else {
         p.typeName = 'unknown';
         p.title = 'Неизвестное устройство (0x' + type.toString(16) + ')';
       }
     } else {
-      // Отключено
-      if (state.tilt.port === letter) {
-        state.tilt.port = null;
-        state.tilt.rawX = 0;
-        state.tilt.rawY = 0;
-        state.tilt.direction = 'flat';
-      }
-      if (state.distance.port === letter) {
-        state.distance.port = null;
-      }
       p.type = TYPE_NONE;
       p.typeName = 'none';
       p.title = 'Ничего не подключено';
@@ -241,6 +258,13 @@
     const letter = toPortLetter(portNum);
     const p = state.ports[letter];
 
+    // При ручном выборе порта ждём однобайтовый ответ. Наклон передаёт два байта.
+    if (p.type === TYPE_NONE && state.distance.port === letter &&
+        dv.byteLength === 3 && dv.getUint8(2) <= 100) {
+      Object.assign(p, {type: TYPE_DISTANCE, typeName: 'distance', title: 'Датчик расстояния'});
+      emit('ports', state.ports);
+      emit('status', state);
+    }
     if (p.type === TYPE_TILT && dv.byteLength >= 4) {
       const rx = dv.getInt8(2);
       const ry = dv.getInt8(3);
@@ -249,12 +273,10 @@
       state.tilt.direction = computeTiltDirection(rx, ry);
       emit('sensor', { type: 'tilt', port: letter, x: rx, y: ry, direction: state.tilt.direction });
     } else if (p.type === TYPE_DISTANCE) {
-      // Сырое значение: байт 2, а байт 3 = 1 означает «плюс 255»
-      let raw = dv.getUint8(2);
-      if (dv.byteLength >= 4 && dv.getUint8(3) === 1) raw += 255;
-      state.distance.raw = raw;
-      const dist = Math.min(10, raw);
-      state.distance.val = dist;
+      const raw = dv.getUint8(2);
+      const dist = Math.min(10, raw / 10);
+      Object.assign(state.distance, {port: letter, raw, val: dist, lastAt: Date.now(), error: null});
+      state.distance.packets++;
       emit('sensor', { type: 'distance', port: letter, value: dist, raw });
     }
   }
@@ -262,13 +284,15 @@
   function handleDisconnected() {
     state.connected = false;
     state.connecting = false;
+    chSensor?.removeEventListener('characteristicvaluechanged', handleSensor);
+    chAttached?.removeEventListener('characteristicvaluechanged', handleAttached);
     bluetoothDevice = null;
     chInputCmd = null;
     chOutputCmd = null;
     chSensor = null;
     chAttached = null;
     state.tilt.port = null;
-    state.distance.port = null;
+    resetDistance();
     state.ports.A.type = TYPE_NONE;
     state.ports.A.typeName = 'none';
     state.ports.A.title = 'Ничего не подключено';
@@ -327,11 +351,14 @@
 
         chSensor = await ioSvc.getCharacteristic(CH_SENSOR);
         chSensor.addEventListener('characteristicvaluechanged', handleSensor);
-        await chSensor.startNotifications();
 
         chAttached = await hubSvc.getCharacteristic(CH_ATTACHED);
         chAttached.addEventListener('characteristicvaluechanged', handleAttached);
-        await chAttached.startNotifications();
+        // Уведомления о портах могут прийти до завершения подписки GATT.
+        const subscription = chAttached.startNotifications();
+        writeChain = subscription.catch(() => {});
+        await subscription;
+        await writeChain;
 
         state.connected = true;
         state.connecting = false;
@@ -468,10 +495,22 @@
       };
     },
 
+    // Повторная настройка при отсутствии события ATTACHED_IO у уже подключённого хаба.
+    requestDistance(letter) {
+      if (!state.connected || !['A', 'B'].includes(letter)) return;
+      const port = state.ports[letter];
+      if (![TYPE_NONE, TYPE_DISTANCE].includes(port.type)) return;
+      if (state.distance.port && state.ports[state.distance.port].type === TYPE_DISTANCE &&
+          state.distance.port !== letter) return;
+      resetDistance(letter);
+      emit('status', state);
+      configureSensor(port.num, TYPE_DISTANCE);
+    },
+
     // Получение текущего расстояния (из хаба или из симулятора)
     getDistance(port) {
-      if (state.connected && state.distance.port) {
-        return state.distance.val;
+      if (state.connected) {
+        return state.distance.packets ? state.distance.val : NaN;
       }
       return state.simulation.distance;
     },

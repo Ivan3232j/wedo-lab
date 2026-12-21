@@ -167,7 +167,7 @@
         Joy.hub.tiltPort = data.port;
         Joy._emit();
       } else if (data.type === 'distance' && data.port !== 'sim') {
-        Joy.hub.rawDist = data.raw !== undefined ? data.raw : data.value;
+        Joy.hub.rawDist = data.value;
         Joy.hub.distPort = data.port;
       }
     });
