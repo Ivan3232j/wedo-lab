@@ -1,0 +1,67 @@
+main.wrap{max-width:1080px;font-size:18px;line-height:1.5;padding-bottom:40px}
+main a{display:inline-flex;color:#2155d1;font-weight:850}
+.back{margin:22px 0}
+.intro,.pair{display:grid;grid-template-columns:1fr 1fr}
+.intro{border-radius:30px;overflow:hidden;background:#f1f3f6;grid-template-columns:1.12fr 1fr}
+.brief{padding:clamp(24px,4vw,52px);color:white;background:linear-gradient(120deg,#1547cfee,#2866f2ee),repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 32px),repeating-linear-gradient(#fff 0 1px,transparent 1px 32px),#2056ea}
+.brief>b,#number,.tag{font-size:14px;letter-spacing:.08em;font-weight:950}
+.brief>b{color:#ffdf7b}
+.brief h1{font-size:clamp(44px,6vw,74px)}
+.render,.map{position:relative;background:#f1f3f6;display:grid;place-items:center}
+.render img,.map img{width:100%;display:block}
+.render img{width:83%;padding-bottom:24px}
+.render span{position:absolute;bottom:12px;font-size:15px}
+.links,.choices,.measure,footer,.route{display:flex;flex-wrap:wrap;gap:12px}
+.links{margin-top:22px}
+.links a,.editor,#next,.choices button{padding:13px 18px;border-radius:14px;font-size:16px;font-weight:900}
+.links a:first-child,main .editor,#next,.choices button[aria-pressed=true]{color:white;background:var(--blue)}
+.links a:last-child,.choices button{background:#e6efff;color:#214fb5}
+.intro .links a:first-child,.map button[aria-pressed=true]{color:#172746;background:#ffcf39}
+.intro .links a:last-child{background:white;color:#1642b5}
+.links a:hover,.editor:hover,#next:hover,.choices button:hover{filter:brightness(.93)}
+.route,footer{justify-content:space-between;margin:24px 0;font-size:16px}
+.route a{padding:10px 14px;border-radius:14px;background:#edf3ff}
+section[id]{padding:35px 0;border-bottom:1px solid #dce3f0}
+.tag,#number{color:#2359d6}
+h2{line-height:1.16;margin:10px 0 18px}
+h3{font-size:23px;line-height:1.15;margin-bottom:12px}
+p+p,aside p{margin-top:12px}
+section>p{max-width:850px}
+.pair{gap:18px;margin:22px 0}
+article,details,aside,.checks label{background:#fff;border:1px solid #dfe7f4;padding:24px;border-radius:20px}
+article p,details p,aside p{font-weight:650}
+.sun,aside{background:#fff3d1;border-color:#ffe3a0}
+.sun strong{font-size:38px;line-height:1;color:#835117;display:block;margin-bottom:10px}
+.sun a{font-size:15px;margin-top:16px}
+details{background:#ebf8f1;border-color:#c6ecda;margin-top:18px}
+summary{cursor:pointer;font-weight:900}
+details p{margin-top:12px}
+.map{border-radius:22px}
+.map button{position:absolute;transform:translate(-50%,-50%);background:var(--blue);color:white;width:42px;height:42px;justify-content:center;border-radius:50%;border:3px solid white;box-shadow:0 3px 9px #10255744;font-weight:950}
+.inspect article{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#eff5ff}
+.inspect h3{font-size:28px;margin-top:15px}
+#next{margin-top:22px}
+.checks{display:grid;gap:9px;margin:22px 0 12px}
+.checks label{cursor:pointer;display:flex;align-items:center;gap:15px;padding:15px 20px}
+.checks input{accent-color:#187952;flex:none;width:22px;height:22px}
+.checks label:has(:checked){background:#e2f9eb}
+#progress,.answer,output{color:#126441}
+aside,.editor,.blocks{margin-bottom:20px}
+.blocks{margin-top:18px;display:grid;justify-items:start;gap:3px}
+.blocks div{background:#185698;padding:12px 18px;border-radius:10px;color:white;font-weight:850}
+.blocks div:first-child{background:#147552}
+.blocks b{background:white;border-radius:6px;padding:2px 6px;color:#193a63;white-space:nowrap;display:inline-block}
+.choices,.answer:not(:empty),#tasks article,.measure,output:not(:empty){margin-top:16px}
+.measure label{padding:10px;background:#edf4ff;border-radius:12px}
+.measure input{width:90px;border:1px solid #b1bee0;border-radius:8px;padding:6px}
+output{display:block}
+@media(max-width:760px){
+.intro,.pair{grid-template-columns:1fr}
+.brief h1 br{display:none}.brief h1 br:after{content:' '}
+.render img{max-width:320px;padding:15px 0 44px}
+main.wrap{font-size:16px}
+.route{gap:6px;justify-content:start}.route a{font-size:14px;padding:8px}
+article,details,aside{padding:18px}
+section[id]{padding:24px 0}
+.map button{width:36px;height:36px}
+}

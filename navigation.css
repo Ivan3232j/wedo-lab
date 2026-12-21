@@ -49,8 +49,8 @@ svg.icon{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-w
 
 #slots .available{background:#fff3c9;border-color:#f8ca42;padding:0;overflow:hidden}
 #slots .available:before{display:none}
-#slots .available button{display:grid;width:100%;padding:14px;text-align:left;gap:4px;position:relative}
+#slots .available a{display:grid;width:100%;padding:14px;text-align:left;gap:4px;position:relative}
 #slots .available img{width:88px;justify-self:center;mix-blend-mode:multiply}
 #slots .available b{font-size:17px}
 #slots .available:hover{background:#ffeaa0}
-#slots .available button:focus-visible{outline-offset:-4px}
+#slots .available a:focus-visible{outline-offset:-4px}

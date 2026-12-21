@@ -147,7 +147,7 @@
           .appendField('мощность')
           .appendField(new Blockly.FieldNumber(5, 1, 10), 'POWER')
           .appendField('в течение')
-          .appendField(new Blockly.FieldNumber(2, 0.1, 60, 0.5), 'SECONDS')
+          .appendField(new Blockly.FieldNumber(2, 0.1, 60, 0.1), 'SECONDS')
           .appendField('сек');
       this.setPreviousStatement(true, null);
       this.setNextStatement(true, null);

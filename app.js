@@ -107,16 +107,8 @@ for(let n=1;n<=36;n++) {
   const slot=document.createElement('li');
   slot.innerHTML = `<strong>Урок ${n}</strong><span>Скоро</span>`;
   if(n===8) {
-    const crane = {
-      lesson:n, title:'Башенный кран', count:93, steps:52,
-      description:'Собери лебёдку и узнай, как червячная передача помогает поднимать груз. Приготовь шнур из набора и позови преподавателя для первого запуска.',
-      program:['Подключи мотор к порту A. Проверь заправку шнура по последней странице PDF.',
-        'Без груза включи мотор на 0,2 секунды при мощности 2 и останови. Проверь направление намотки.',
-        'Для спуска смени направление. Останови мотор до того, как петля дойдёт до шкива.']
-    };
     slot.className='available';
-    slot.innerHTML='<button><strong>Урок 8</strong><img src="lessons/08/preview.png" alt=""><b>Башенный кран</b><span>52 шага · 90 минут →</span></button>';
-    slot.firstChild.onclick=()=>details(crane);
+    slot.innerHTML='<a href="lessons/08/"><strong>Урок 8</strong><img src="lessons/08/preview.png" alt=""><b>Башенный кран</b><span>52 шага · 90 минут →</span></a>';
   }
   $('#slots').append(slot);
 }

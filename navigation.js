@@ -16,7 +16,7 @@ function icon(key) {
 {
 const header = document.querySelector('.lab-header');
 const section = header.dataset.section;
-const root = section ? '../' : './';
+const root = header.dataset.root || (section ? '../' : './');
 header.innerHTML = `<div class="wrap bar">
 <a class="lab-brand" href="${root}" aria-label="WeDo Lab, главная"><span class="brick"><i></i><i></i><i></i></span>WeDo <em>Lab</em></a>
 <nav aria-label="Разделы"><a href="${root}index.html#lessons" data-icon="book">Уроки</a>
@@ -24,7 +24,7 @@ header.innerHTML = `<div class="wrap bar">
 <a href="${root}programming/index.html" data-icon="code">Программирование</a>
 <a href="${root}games/index.html" data-icon="game">Игры</a>
 </nav>
-${section ? '<a class="saved" data-icon="mark" href="../index.html#saved">Избранное</a>' : '<button class="saved" data-icon="mark" id="saved">Избранное</button>'}
+${section ? '<a class="saved" data-icon="mark" href="' + root + 'index.html#saved">Избранное</a>' : '<button class="saved" data-icon="mark" id="saved">Избранное</button>'}
 </div>
 `;
 if (section) header.querySelector('nav a[href*="'+section+'"]').setAttribute('aria-current','page');

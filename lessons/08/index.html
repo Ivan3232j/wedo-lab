@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 8 · Башенный кран — WeDo Lab</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../navigation.css">
+<link rel="stylesheet" href="lesson.css">
+<script defer src="../../navigation.js"></script><script defer src="lesson.js"></script>
+</head>
+<body>
+<header class="lab-header" data-section="lessons" data-root="../../"></header>
+<main class="wrap">
+<a class="back" href="../../index.html#lessons">← Все уроки</a>
+<section class="intro">
+<div class="brief">
+<b>УРОК 08　 /　 90 МИНУТ</b>
+<h1>Башенный <br>кран</h1>
+<p>На стройке ждут груз. Сможешь поднять кирпич на высоту второго этажа и плавно вернуть его на землю?</p>
+<div class="links"><a href="#city">Начать урок ↓</a><a href="instructions.pdf" target="_blank" rel="noopener">Сборка · PDF ↗</a></div>
+</div>
+<div class="render"><img src="preview.png" alt="Модель башенного крана WeDo с длинной зелёной стрелой и голубой кабиной"><span>93 детали　·　52 шага</span></div>
+</section>
+<div class="route"><a href="#city">01　Стройка</a><a href="#drive">02　Механизм</a><a href="#build">03　Сборка</a><a href="#code">04　Программа</a><a href="#tasks">05　Задания</a></div>
+<section id="city">
+<div class="tag">01　·　10 минут</div><h2>Как построить дом выше деревьев?</h2>
+<p>Представь узкий двор. Грузовик привёз кирпичи, а каменщики уже на десятом этаже. Машина внизу, места мало. Как доставить кирпичи к нужной стене?</p>
+<div class="pair">
+<article><h3>Где работает кран</h3><p>На стройках жилых домов, школ и высотных гостиниц краны поднимают поддоны с кирпичами, стальные балки и ёмкости с бетоном.</p><p>У многих башенных кранов стрела поворачивается, а по ней ездит тележка с крюком. Так груз можно перенести с края стройки в центр.</p></article>
+<article class="sun"><strong>1949</strong><h3>Кран, который легко перевезти</h3><p>После войны в Германии восстанавливали дома. Строителю Хансу Либхерру нужна была машина, которую можно быстро собрать на новом месте. Вместе с инженерами и мастерами он создал передвижной башенный кран TK 10.</p><a href="https://www.liebherr.com/en-int/group/about-liebherr/history/1949-1960-3935264" target="_blank" rel="noopener">История TK 10 на сайте Liebherr ↗</a></article>
+</div>
+<details><summary>Почему мало уметь поднимать груз вверх?</summary><p>Если грузовик стоит в стороне от стены, груз надо ещё переместить по горизонтали. Покажи рукой отдельно подъём, поворот стрелы и движение тележки. В нашей модели стрела неподвижна. Мы исследуем подъём и спуск.</p></details>
+</section>
+<section id="drive">
+<div class="tag">02　·　10 минут</div><h2>От мотора до груза</h2>
+<p>Нажимай на номера и проследи, как вращение превращается в подъём. Шнур добавим при сборке.</p>
+<div class="pair inspect">
+<div class="map"><img src="preview.png" alt="Башенный кран. От мотора движение передаётся к барабану, а от него шнур идёт к концу стрелы.">
+<button style="left:78%;top:12%">1</button><button style="left:46%;top:16%">2</button><button style="left:49%;top:30%">3</button><button style="left:11%;top:34%">4</button><button style="left:73%;top:80%">5</button>
+</div>
+<article><b id="number"></b><h3 id="part"></h3><p id="explain" aria-live="polite"></p><button id="next">Дальше →</button></article>
+</div>
+<details><summary>Сколько оборотов нужно, чтобы колесо повернулось один раз?</summary><p>У большой шестерни 24 зуба. Если за оборот червяка она сдвигается на один зуб, ей понадобится 24 оборота червяка. Скорость уменьшается, а усилие на барабане растёт. Проверь, в какую сторону крутится катушка при подъёме.</p></details>
+</section>
+<section id="build">
+<div class="tag">03　·　45 минут</div><h2>Собираем кран</h2>
+<p>Подготовь набор WeDo 2.0 45300 и штатный шнур длиной 50 см. Шнур на рисунках не показан. Хаб пока выключен. Один из вас ищет детали, другой собирает. После башни поменяйтесь ролями.</p>
+<div class="links"><a href="instructions.pdf" target="_blank" rel="noopener">Открыть 52 шага ↗</a><a href="instructions.pdf" download="Башенный кран.pdf">Скачать PDF ↓</a></div>
+<div class="checks">
+<label><input type="checkbox">1–20　Основание и башня. Прижми все углы и проверь, что основание стоит ровно.</label>
+<label><input type="checkbox">21–32　Стрела. Поддерживай её снизу, когда ставишь длинные балки.</label>
+<label><input type="checkbox">33–38　Лебёдка. На шаге 34 привяжи шнур до установки катушки. Проверь ход оси до установки червяка.</label>
+<label><input type="checkbox">39–43　Мотор и червяк. Совмести зубья без усилия. Теперь не крути барабан рукой.</label>
+<label><input type="checkbox">44–52　Шкив и кабина. Проведи шнур от верха барабана между балками и через канавку шкива вниз.</label>
+</div><p id="progress" aria-live="polite"></p>
+</section>
+<section id="code">
+<div class="tag">04　·　15 минут</div><h2>Первый подъём</h2>
+<aside><b>Первый пуск — с преподавателем</b><p>Это пробная сборка. Открой последнюю страницу PDF и проверь путь шнура. Начни без груза. Убери руки от передачи. Если мотор гудит, стрела прогибается или шнур запутался, нажми «Стоп». Выключи хаб перед исправлением.</p></aside>
+<p>Подключи мотор к порту A. В редакторе нажми «Подключить WeDo», выбери свой хаб и открой «Программа». Возьми первый блок из «События», ещё два из «Мотор». Соедини их сверху вниз.</p>
+<div class="blocks"><div>▶ Когда нажат Старт</div><div>Мотор <b>A</b> крутить <b>вправо ↻</b> мощность <b>2</b> в течение <b>0,2</b> сек</div><div>Мотор <b>A</b> стоп</div></div>
+<a class="editor" href="../../programming/index.html" target="_blank" rel="noopener">Открыть редактор программ ↗</a>
+<p>Нажми «Старт» один раз. Мотор остановится по времени. Куда пошёл шнур?</p>
+<div class="choices"><button>Вверх</button><button>Вниз</button><button>Не двигается</button></div><p class="answer" aria-live="polite"></p>
+</section>
+<section id="tasks"><div class="tag">05　·　10 минут</div><h2>Испытания на стройке</h2>
+<p>Поставь рядом бумажную шкалу. Отметь первый этаж на высоте 1 см, второй — 2 см. Когда пустая петля движется свободно, с преподавателем положи в неё один лёгкий кирпич. Следи, чтобы петля не дошла до шкива.</p>
+<article><h3>1. Точная доставка</h3><p>Короткими пусками подними кирпич до первой отметки. Сколько пусков понадобилось? Попробуй попасть на второй этаж. Остановись и опусти груз на стол, поменяв направление.</p></article>
+<article><h3>2. Что меняет время?</h3><p>Сделай два старта от стола при мощности 2. Сначала на 0,2 секунды, потом на 0,4 секунды. Перед вторым опытом верни груз на стол. Измерь высоту после каждого пуска.</p>
+<div class="measure"><label>За 0,2 с <input type="number" min="0" step="any" inputmode="decimal"> мм</label><label>За 0,4 с <input type="number" min="0" step="any" inputmode="decimal"> мм</label></div><output aria-live="polite"></output></article>
+<article><h3>3. Задача для быстрых команд</h3><p>Собери программу для пустой петли. Подъём → ждать 1 секунду → спуск → стоп. Начни с проверенного короткого времени. Вернулась ли петля точно к метке? Объясни, почему важно наблюдать за грузом, даже если время одинаковое.</p></article>
+<details><summary>Проверка перед завершением урока</summary><p>Барабан наматывает шнур, шкив меняет его направление, а червяк замедляет вращение. Мотор работает по времени и не измеряет высоту груза. Сними груз, выключи хаб и расскажи напарнику, что ты поменял бы в модели.</p></details>
+</section>
+<footer><a href="../../index.html#lessons">← Вернуться к урокам</a><a href="https://www.constructionequipmentguide.com/atlanta-development-lets-all-crane-flex-technical-muscle/46291" target="_blank" rel="noopener">Краны на стройке в Атланте ↗</a></footer>
+</main></body></html>
