@@ -103,12 +103,18 @@ $('#saved').onclick = favorites;
 $('.close').onclick = ()=>modal.close();
 modal.onclick = event=>{if(event.target===modal) modal.close()};
 $('input').oninput = refresh;
+const lessons = {
+  8: {title:'Башенный кран',steps:52},
+  9: {title:'Кузнечный молот',steps:53}
+};
 for(let n=1;n<=36;n++) {
   const slot=document.createElement('li');
   slot.innerHTML = `<strong>Урок ${n}</strong><span>Скоро</span>`;
-  if(n===8) {
+  const lesson = lessons[n];
+  if(lesson) {
+    const path='lessons/'+String(n).padStart(2,'0')+'/';
     slot.className='available';
-    slot.innerHTML='<a href="lessons/08/"><strong>Урок 8</strong><img src="lessons/08/preview.png" alt=""><b>Башенный кран</b><span>52 шага · 90 минут →</span></a>';
+    slot.innerHTML=`<a href="${path}"><strong>Урок ${n}</strong><img src="${path}preview.png" alt=""><b>${lesson.title}</b><span>${steps(lesson)} · 90 минут →</span></a>`;
   }
   $('#slots').append(slot);
 }
